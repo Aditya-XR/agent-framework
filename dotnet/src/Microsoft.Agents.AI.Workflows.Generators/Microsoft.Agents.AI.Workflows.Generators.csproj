@@ -17,6 +17,11 @@
     <IsRoslynComponent>true</IsRoslynComponent>
     <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
 
+    <!-- Do not inherit transitive central package version pins (e.g. System.Collections.Immutable from
+         Directory.Packages.props) because source generators must only reference assembly versions
+         provided by the oldest supported host Roslyn compiler / .NET SDK. -->
+    <CentralPackageTransitivePinningEnabled>false</CentralPackageTransitivePinningEnabled>
+
     <!-- Don't include build output in lib folder -->
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
